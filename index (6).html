@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Nós Mulheres · Bússola Feminina</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 30%, #1a0f1a, #0a0710);
+      font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
+      padding: 24px 16px 48px;
+      min-height: 100vh;
+      color: #f5edf5;
+    }
+
+    /* container principal */
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* header elegante */
+    .logo-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .logo-header h1 {
+      font-size: 2rem;
+      font-weight: 500;
+      background: linear-gradient(135deg, #ffb7c5, #ffd9e3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.3px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .logo-header p {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      letter-spacing: 1px;
+    }
+
+    /* cards modernos */
+    .card {
+      background: rgba(30, 22, 35, 0.75);
+      backdrop-filter: blur(10px);
+      border-radius: 36px;
+      padding: 1.5rem;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 192, 203, 0.2);
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+      transition: transform 0.2s ease;
+    }
+
+    /* bússola central */
+    .compass-card {
+      background: linear-gradient(145deg, #221c2a, #18121e);
+      border-radius: 48px;
+      padding: 1rem 1rem 1.8rem;
+    }
+
+    .compass-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.2rem;
+      color: #ffcfdf;
+    }
+
+    .compass-rose {
+      position: relative;
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 20px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      margin: 0 auto;
+      background: #1c1525;
+      border-radius: 50%;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4), inset 0 0 0 2px rgba(255,215,225,0.3);
+    }
+
+    .phase-info {
+      text-align: center;
+      margin: 12px 0 8px;
+    }
+
+    .phase-badge {
+      display: inline-block;
+      background: #ffb7c5;
+      color: #2b112b;
+      padding: 8px 18px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1rem;
+      backdrop-filter: blur(4px);
+      letter-spacing: 0.5px;
+    }
+
+    .cycle-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .day-picker {
+      background: #2a1f32;
+      border-radius: 80px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-picker button {
+      background: none;
+      border: none;
+      font-size: 1.6rem;
+      color: #ffbfd2;
+      cursor: pointer;
+      width: 36px;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .day-picker span {
+      font-size: 1.3rem;
+      font-weight: 600;
+      min-width: 50px;
+      text-align: center;
+    }
+
+    .menstrual-btn {
+      background: #e54e6e;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 60px;
+      font-weight: bold;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 10px rgba(229,78,110,0.3);
+    }
+
+    .mode-switch {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin: 16px 0 8px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      background: #2a2133;
+      border: 1px solid #3e2c48;
+      padding: 10px;
+      border-radius: 44px;
+      font-weight: 600;
+      color: #e3d3ea;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-active {
+      background: #ff90aa;
+      color: #1b0f1f;
+      border-color: #ffc0d0;
+      box-shadow: 0 5px 12px rgba(255,144,170,0.3);
+    }
+
+    /* IA + chatbot */
+    .ai-chat {
+      background: #201b28e0;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: #2f253b;
+      border: 1px solid #58486b;
+      padding: 12px 18px;
+      border-radius: 60px;
+      color: white;
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    input:focus {
+      border-color: #ffb7c5;
+    }
+
+    .send-btn {
+      background: #ff9eb6;
+      border: none;
+      padding: 12px;
+      border-radius: 60px;
+      font-weight: bold;
+      color: #1e0f24;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .ai-reply {
+      background: #291f33;
+      border-radius: 28px;
+      padding: 15px;
+      margin-top: 16px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      border-left: 5px solid #ff90aa;
+    }
+
+    /* ciclo barra visual */
+    .cycle-bar {
+      margin: 16px 0 10px;
+      background: #2a2035;
+      border-radius: 20px;
+      height: 8px;
+      overflow: hidden;
+    }
+
+    .cycle-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9eb6, #ff5c85);
+      border-radius: 20px;
+    }
+
+    .small-note {
+      font-size: 0.7rem;
+      opacity: 0.7;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    #login {
+      transition: 0.3s;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.6;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="logo-header">
+    <h1>🧭 Nós Mulheres</h1>
+    <p>bússola biológica · ciclos conscientes</p>
+  </div>
+
+  <!-- TELA DE LOGIN -->
+  <div class="card" id="login">
+    <div style="text-align:center; margin-bottom: 10px;">🌸</div>
+    <input type="text" id="name" placeholder="Seu nome completo" autocomplete="off">
+    <input type="tel" id="phone" placeholder="Telefone (opcional)">
+    <input type="number" id="age" placeholder="Idade">
+    <button class="send-btn" style="margin-top: 12px;" onclick="loginUser()">🌙 Iniciar Bússola</button>
+    <p class="small-note">Seus dados ficam apenas neste dispositivo</p>
+  </div>
+
+  <!-- APP PRINCIPAL com BÚSSOLA FEMININA -->
+  <div id="app" class="hidden">
+    <!-- card boas-vindas -->
+    <div class="card" style="padding: 14px 20px;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span id="greeting">🌸 Olá, mulher</span>
+        <span style="background:#ffb7c520; padding:4px 12px; border-radius:40px;">modo <span id="modeLabel">evitar</span></span>
+      </div>
+    </div>
+
+    <!-- BÚSSOLA CARD (fases biológicas) -->
+    <div class="card compass-card">
+      <div class="compass-title">
+        <span>🧬 Bússola Feminina</span> 
+        <span>🎯</span>
+      </div>
+      <div class="compass-rose">
+        <canvas id="compassCanvas" width="400" height="400" style="width:100%; height:auto; max-width:220px; aspect-ratio:1/1"></canvas>
+      </div>
+      <div class="phase-info">
+        <div class="phase-badge" id="phaseName">Menstruação 🔴</div>
+        <p id="phaseDesc" style="margin-top: 8px; font-size:0.85rem;">Fase de renovação interior</p>
+      </div>
+      <div class="cycle-controls">
+        <div class="day-picker">
+          <button id="prevDayBtn" aria-label="dia anterior">◀</button>
+          <span><span id="cycleDayNum">14</span>º dia</span>
+          <button id="nextDayBtn" aria-label="próximo dia">▶</button>
+        </div>
+        <button id="setMenstruationBtn" class="menstrual-btn">🩸 Início da menstruação</button>
+      </div>
+      <div class="cycle-bar">
+        <div id="cycleProgressFill" class="cycle-progress" style="width: 40%;"></div>
+      </div>
+      <p class="small-note">📅 Clique em "Início da menstruação" para sincronizar o ciclo (define dia 1)</p>
+    </div>
+
+    <!-- modo engravidar / evitar -->
+    <div class="card">
+      <h3 style="margin-bottom: 10px; font-weight: 500;">🌿 Seu objetivo</h3>
+      <div class="mode-switch">
+        <button id="modoEvitarBtn" class="mode-btn mode-active">🚫 Evitar Gravidez</button>
+        <button id="modoEngravidarBtn" class="mode-btn">🤰 Engravidar</button>
+      </div>
+      <p id="modeAdvice" style="margin-top: 12px; font-size:0.85rem; background:#110d17; border-radius:28px; padding:10px; text-align:center;">💡 Dica baseada no seu ciclo e objetivo</p>
+    </div>
+
+    <!-- Doutor Afonso IA -->
+    <div class="card ai-chat">
+      <h3 style="display: flex; gap:8px; align-items:center;">💬 Doutor Afonso IA</h3>
+      <div class="input-group">
+        <input type="text" id="userQuestion" placeholder="Ex: estou no período fértil? posso engravidar?">
+        <button class="send-btn" onclick="askDoctorAI()">Perguntar ➤</button>
+      </div>
+      <div id="aiResponse" class="ai-reply">
+        🌸 Olá, sou o Dr. Afonso. Pergunte sobre ciclo menstrual, fertilidade ou método natural.
+      </div>
+    </div>
+    <footer>✨ Educação menstrual e autonomia — sempre consulte um ginecologista</footer>
+  </div>
+</div>
+
+<script>
+  // ---------- ESTADO GLOBAL ----------
+  let currentCycleDay = 14;       // dia do ciclo (1 a 28)
+  let userMode = "evitar";        // 'evitar' ou 'engravidar'
+  let userName = "Mulher";
+  
+  // canvas e referências
+  let compassCanvas, ctx;
+  let faseNameElem, faseDescElem, cycleDaySpan, modeLabelSpan, modeAdviceSpan, cycleProgressFill;
+
+  // Fases detalhadas
+  const phases = {
+    1:  { name: "Menstruação 🔴", desc: "Descanso e renovação. Fluxo menstrual. Cuide-se com carinho." },
+    2:  { name: "Menstruação 🔴", desc: "Hormônios em equilíbrio, energia mais introspectiva." },
+    3:  { name: "Menstruação 🔴", desc: "Fim do sangramento em breve. Ouça seu corpo." },
+    4:  { name: "Menstruação 🔴", desc: "Transição para fase folicular." },
+    5:  { name: "Folicular 🌱", desc: "Estrogênio aumenta. Energia e criatividade crescem." },
+    6:  { name: "Folicular 🌱", desc: "Boa fase para projetos e autocuidado." },
+    7:  { name: "Folicular 🌱", desc: "Endométrio se reconstruindo." },
+    8:  { name: "Folicular 🌱", desc: "Vitalidade em alta." },
+    9:  { name: "Pré-ovulatório ⚡", desc: "Aproximação do período fértil." },
+    10: { name: "Período Fértil ⚠️", desc: "Janela fértil se abrindo. Chance de concepção aumentando." },
+    11: { name: "Período Fértil ⚠️", desc: "Muco fértil, ovulação se aproxima." },
+    12: { name: "Período Fértil ⚠️", desc: "Alta fertilidade." },
+    13: { name: "Período Fértil ⚠️", desc: "Pico de fertilidade." },
+    14: { name: "OVULAÇÃO 🥚", desc: "Óvulo liberado! Dia mais fértil do ciclo." },
+    15: { name: "Pós-ovulação 🌕", desc: "Fase lútea inicial, progesterona aumenta." },
+    16: { name: "Fase Lútea 🌙", desc: "Corpo se prepara para possível gestação." },
+    17: { name: "Fase Lútea 🌙", desc: "Energia mais estável." },
+    18: { name: "Fase Lútea 🌙", desc: "Pode surgir TPM leve." },
+    19: { name: "Fase Lútea 🌙", desc: "Mantenha hidratação e descanso." },
+    20: { name: "Fase Lútea 🌙", desc: "Escute as emoções." },
+    21: { name: "Fase Lútea 🌙", desc: "Progesterona no pico." },
+    22: { name: "Pré-menstrual 🌧️", desc: "TPM pode aparecer, cuide da nutrição." },
+    23: { name: "Pré-menstrual 🌧️", desc: "Irritabilidade? Autocompaixão." },
+    24: { name: "Pré-menstrual 🌧️", desc: "Redução hormonal." },
+    25: { name: "Pré-menstrual 🌧️", desc: "Retenção e sensibilidade." },
+    26: { name: "Pré-menstrual 🌧️", desc: "Preparação para menstruar." },
+    27: { name: "Pré-menstrual 🌧️", desc: "Sintomas amenos." },
+    28: { name: "Véspera menstrual 🌑", desc: "Novo ciclo prestes a começar." }
+  };
+  
+  function getPhaseData(day) {
+    let validDay = Math.min(28, Math.max(1, day));
+    return phases[validDay] || phases[14];
+  }
+  
+  // atualizar toda interface
+  function updateUI() {
+    if (!faseNameElem) return;
+    let phase = getPhaseData(currentCycleDay);
+    faseNameElem.innerText = phase.name;
+    faseDescElem.innerText = phase.desc;
+    cycleDaySpan.innerText = currentCycleDay;
+    
+    // barra de progresso do ciclo
+    let percent = (currentCycleDay / 28) * 100;
+    cycleProgressFill.style.width = `${percent}%`;
+    
+    // atualizar modo label
+    modeLabelSpan.innerText = userMode === "evitar" ? "evitar gravidez" : "engravidar";
+    
+    // dicas baseadas no modo + fase
+    let isFertile = (currentCycleDay >= 10 && currentCycleDay <= 16);
+    let advice = "";
+    if (userMode === "evitar") {
+      if (isFertile) {
+        advice = "⚠️ Período fértil! Utilize métodos contraceptivos de barreira se não deseja engravidar. Ciclo não é 100% confiável sozinho.";
+      } else {
+        advice = "✅ Fase de baixa fertilidade. Mas lembre-se: ciclo natural tem variações. Consulte um médico para maior segurança.";
+      }
+    } else { // engravidar
+      if (isFertile) {
+        advice = "🌸 Você está em período fértil! Excelente momento para aumentar chances de concepção. Mantenha relações sem proteção se deseja engravidar.";
+      } else if (currentCycleDay < 10) {
+        advice = "🌱 Ainda não entrou na janela fértil. Aguarde os dias 10 a 16. Aproveite para cuidar da saúde hormonal.";
+      } else {
+        advice = "🌙 Fase lútea — já passou o período fértil. Observe seu próximo ciclo para tentar novamente.";
+      }
+    }
+    if (phase.name.includes("Menstruação") && userMode === "engravidar") {
+      advice = "🩸 Está menstruando. O período fértil ocorrerá após o sangramento, aproximadamente nos dias 10-16. Aguarde e acompanhe.";
+    }
+    if (phase.name.includes("OVULAÇÃO") && userMode === "engravidar") {
+      advice = "✨ HOJE é o pico da ovulação! Máxima fertilidade. Aproveite esse momento 💕";
+    }
+    modeAdviceSpan.innerText = advice;
+    
+    // desenha a bússola circular com as fases
+    drawCompass(currentCycleDay);
+  }
+  
+  // desenho da bússola biológica mostrando as direções das fases
+  function drawCompass(day) {
+    if (!ctx) return;
+    const w = compassCanvas.width, h = compassCanvas.height;
+    const centerX = w/2, centerY = h/2;
+    const radius = w * 0.42;
+    ctx.clearRect(0, 0, w, h);
+    
+    // fundo
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius+6, 0, 2*Math.PI);
+    ctx.fillStyle = "#1f172a";
+    ctx.fill();
+    
+    // anel de fases: desenha setores coloridos (menstrual, folicular, fértil, lútea)
+    const fasesSetor = [
+      { inicio: 1, fim: 4, cor: "#c53a5f", label:"Menstrual" },    // dias 1-4 menstruação
+      { inicio: 5, fim: 9, cor: "#e693b0", label:"Folicular" },     // 5-9
+      { inicio: 10, fim: 14, cor: "#f7b05e", label:"Fértil/Ovulação" }, // 10-14
+      { inicio: 15, fim: 21, cor: "#9b7bb5", label:"Lútea" },
+      { inicio: 22, fim: 28, cor: "#c3799b", label:"Pré-menstrual" }
+    ];
+    
+    for (let s of fasesSetor) {
+      let startAngle = ((s.inicio-1)/28) * 2 * Math.PI - Math.PI/2;
+      let endAngle = (s.fim/28) * 2 * Math.PI - Math.PI/2;
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, radius-2, startAngle, endAngle);
+      ctx.arc(centerX, centerY, radius-14, endAngle, startAngle, true);
+      ctx.closePath();
+      ctx.fillStyle = s.cor;
+      ctx.fill();
+      ctx.strokeStyle = "#221e2e";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    
+    // ponteiro bússola indicando o dia atual
+    let angle = ((day-1)/28) * 2 * Math.PI - Math.PI/2;
+    let arrowRadius = radius - 4;
+    let arrowX = centerX + Math.cos(angle) * arrowRadius;
+    let arrowY = centerY + Math.sin(angle) * arrowRadius;
+    
+    ctx.beginPath();
+    ctx.moveTo(centerX, centerY);
+    ctx.lineTo(arrowX, arrowY);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = "#ffdfb8";
+    ctx.shadowBlur = 8;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 12, 0, 2*Math.PI);
+    ctx.fillStyle = "#ffb7c5";
+    ctx.fill();
+    ctx.fillStyle = "#451c30";
+    ctx.font = "bold 16px 'Segoe UI'";
+    ctx.fillText("⚡", centerX-6, centerY+6);
+    
+    // círculo interno e marcadores
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, radius-16, 0, 2*Math.PI);
+    ctx.fillStyle = "#1f172ad9";
+    ctx.fill();
+    ctx.fillStyle = "#ffe0ea";
+    ctx.font = "bold 10px system-ui";
+    ctx.fillText("🌙", centerX-7, centerY-5);
+    
+    // pequenas legendas nos eixos (norte menstrual, sul lútea)
+    ctx.font = "italic 8px 'Segoe UI'";
+    ctx.fillStyle = "#ffbfd0";
+    ctx.fillText("🩸 menstruação", centerX-35, centerY-radius+12);
+    ctx.fillText("🌸 ovulação", centerX+radius-42, centerY-8);
+    ctx.fillText("🌿 lútea", centerX-30, centerY+radius-8);
+  }
+  
+  // avançar/diminuir dia
+  function nextDay() {
+    if (currentCycleDay < 28) currentCycleDay++;
+    else currentCycleDay = 1;
+    updateUI();
+  }
+  
+  function prevDay() {
+    if (currentCycleDay > 1) currentCycleDay--;
+    else currentCycleDay = 28;
+    updateUI();
+  }
+  
+  function setMenstruationStart() {
+    // Define o dia 1 do ciclo = menstruação
+    currentCycleDay = 1;
+    updateUI();
+  }
+  
+  // modo
+  function setMode(modeValue) {
+    userMode = modeValue;
+    const btnEvitar = document.getElementById("modoEvitarBtn");
+    const btnEngrav = document.getElementById("modoEngravidarBtn");
+    if (modeValue === "evitar") {
+      btnEvitar.classList.add("mode-active");
+      btnEngrav.classList.remove("mode-active");
+    } else {
+      btnEngrav.classList.add("mode-active");
+      btnEvitar.classList.remove("mode-active");
+    }
+    updateUI();
+  }
+  
+  // IA Doutor Afonso (inteligente com base no ciclo)
+  async function askDoctorAI() {
+    const questionInput = document.getElementById("userQuestion");
+    let question = questionInput.value.trim();
+    if (question === "") {
+      document.getElementById("aiResponse").innerHTML = "🌸 Doutor Afonso: Escreva sua dúvida sobre ciclo, fertilidade ou saúde íntima.";
+      return;
+    }
+    const lowerQ = question.toLowerCase();
+    let resposta = "";
+    const phase = getPhaseData(currentCycleDay);
+    const isFertilePeriod = (currentCycleDay >= 10 && currentCycleDay <= 16);
+    
+    if (lowerQ.includes("fértil") || lowerQ.includes("posso engravidar") || lowerQ.includes("gravidez")) {
+      if (isFertilePeriod) {
+        resposta = `✅ Sim, você está no período fértil (dia ${currentCycleDay} do ciclo, ${phase.name}). Seu corpo está em janela de alta fertilidade. Use proteção se evitar gravidez, ou tente engravidar se desejar.`;
+      } else {
+        resposta = `🌙 No dia ${currentCycleDay} (${phase.name}), a fertilidade é baixa. O período fértil geralmente ocorre entre os dias 10 e 16. Acompanhe seu ciclo e observe o muco cervical.`;
+      }
+    }
+    else if (lowerQ.includes("menstruação") || lowerQ.includes("atraso") || lowerQ.includes("menstruou")) {
+      resposta = `🩸 A menstruação normalmente inicia entre os dias 1 e 5 do ciclo. Se houver atraso, considere fatores emocionais, estresse ou consulte um ginecologista. Aqui seu ciclo atual está no dia ${currentCycleDay}.`;
+    }
+    else if (lowerQ.includes("tpm") || lowerQ.includes("sintoma")) {
+      resposta = `🧘 Os sintomas de TPM geralmente aparecem na fase lútea (dias 20-28). Alimentação saudável, chás e exercícios leves podem ajudar. Escute seu corpo.`;
+    }
+    else if (lowerQ.includes("bússola") || lowerQ.includes("fases")) {
+      resposta = `🧭 A Bússola Feminina mostra em qual fase biológica você está: menstruação, folicular, fértil, ovulação, lútea e pré-menstrual. Hoje: ${phase.name}.`;
+    }
+    else {
+      resposta = `💬 Dr. Afonso: Seu ciclo está no dia ${currentCycleDay} (${phase.name}). Lembre-se: o ciclo menstrual médio é de 28 dias, mas varia. Para questões mais específicas, um especialista é essencial. Posso ajudar com orientações gerais sobre fertilidade e fases.`;
+    }
+    if (userMode === "evitar" && isFertilePeriod && (lowerQ.includes("proteção") || lowerQ.includes("evitar"))) {
+      resposta += " 🛡️ Lembre-se: no período fértil, se o objetivo é evitar gravidez, use camisinha ou métodos contraceptivos eficazes.";
+    } else if (userMode === "engravidar" && isFertilePeriod) {
+      resposta += " 💕 Se deseja engravidar, este é o momento de maior potencial. Boa sorte nessa jornada!";
+    }
+    document.getElementById("aiResponse").innerHTML = `🧠 Doutor Afonso: ${resposta}`;
+    questionInput.value = "";
+  }
+  
+  // LOGIN
+  function loginUser() {
+    let nameInput = document.getElementById("name").value;
+    if (nameInput.trim() !== "") userName = nameInput.trim();
+    const greetingSpan = document.getElementById("greeting");
+    if (greetingSpan) greetingSpan.innerHTML = `🌸 Olá, ${userName}`;
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
+    // inicializar com ciclo dia 14 ou pode ser o primeiro dia de login; mas mantemos 14 (período médio)
+    // se quiser reset feminino opcional
+    currentCycleDay = 14;
+    updateUI();
+  }
+  
+  // configuração inicial
+  window.onload = () => {
+    compassCanvas = document.getElementById("compassCanvas");
+    ctx = compassCanvas.getContext("2d");
+    compassCanvas.width = 400;
+    compassCanvas.height = 400;
+    
+    faseNameElem = document.getElementById("phaseName");
+    faseDescElem = document.getElementById("phaseDesc");
+    cycleDaySpan = document.getElementById("cycleDayNum");
+    modeLabelSpan = document.getElementById("modeLabel");
+    modeAdviceSpan = document.getElementById("modeAdvice");
+    cycleProgressFill = document.getElementById("cycleProgressFill");
+    
+    document.getElementById("prevDayBtn").onclick = prevDay;
+    document.getElementById("nextDayBtn").onclick = nextDay;
+    document.getElementById("setMenstruationBtn").onclick = setMenstruationStart;
+    document.getElementById("modoEvitarBtn").onclick = () => setMode("evitar");
+    document.getElementById("modoEngravidarBtn").onclick = () => setMode("engravidar");
+    
+    // valores iniciais
+    currentCycleDay = 14;
+    userMode = "evitar";
+    setMode("evitar");
+    updateUI();
+    // se não logado, aguarda.
+  };
+</script>
+</body>
+</html>
